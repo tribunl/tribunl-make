@@ -1,0 +1,15 @@
+{
+    "url": "/reputation/{{parameters.agentId}}",
+    "method": "GET",
+    "response": {
+        "output": {
+            "operation": "reputation",
+            "note": "Public record with denominators, not a score.",
+            "releasable": false,
+            "reputation": "{{body}}"
+        },
+        "error": {
+            "message": "[{{statusCode}}] Tribunl reputation read failed."
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "url": "https://a2a.thetribunl.com/health",
+    "method": "GET",
+    "headers": {
+        "x-api-key": "{{parameters.apiKey}}"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] Tribunl connection check failed."
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.x-api-key"
+        ]
+    }
+}

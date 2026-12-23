@@ -1,0 +1,10 @@
+[
+    {
+        "name": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "help": "Enter the Tribunl API key from your Tribunl account. Trials cover core and retail house checklists only, after a card is saved.",
+        "required": true,
+        "editable": true
+    }
+]

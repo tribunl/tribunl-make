@@ -1,0 +1,101 @@
+[
+    {
+        "name": "brief",
+        "label": "Brief",
+        "type": "text",
+        "help": "What the work was asked to do. The brief and checklist are locked before judging.",
+        "required": true
+    },
+    {
+        "name": "deliverable",
+        "label": "Deliverable or output",
+        "type": "text",
+        "help": "The delivered work to check, for example the output of an AI or worker step.",
+        "required": true
+    },
+    {
+        "name": "jobType",
+        "label": "Job type",
+        "type": "select",
+        "help": "House checklist to judge against. Trials cover core and retail only. B2B is a paid verdict.",
+        "required": true,
+        "default": "research",
+        "options": [
+            {
+                "label": "Research (core)",
+                "value": "research"
+            },
+            {
+                "label": "Code (core)",
+                "value": "code"
+            },
+            {
+                "label": "Data (core)",
+                "value": "data"
+            },
+            {
+                "label": "Retail",
+                "value": "retail"
+            },
+            {
+                "label": "B2B",
+                "value": "b2b"
+            }
+        ]
+    },
+    {
+        "name": "rubric",
+        "label": "Custom rubric ID",
+        "type": "text",
+        "help": "Optional custom rubric ID. When set, it replaces the house checklist.",
+        "required": false
+    },
+    {
+        "name": "jobValueUsd",
+        "label": "Job value (USD)",
+        "type": "number",
+        "help": "Value of the job being checked. Core and retail job value floor is 25.",
+        "required": false,
+        "default": 100
+    },
+    {
+        "name": "agreementId",
+        "label": "Agreement ID",
+        "type": "text",
+        "help": "Optional ID for the agreement this verdict belongs to. Used in the derived idempotency key.",
+        "required": false
+    },
+    {
+        "name": "idempotencyKey",
+        "label": "Idempotency key",
+        "type": "text",
+        "help": "Optional. When empty, a key is derived from the agreement ID, checklist, brief, and deliverable. The submit call is not claimed to be server-idempotent, so the next step must dedupe on the returned key.",
+        "required": false
+    },
+    {
+        "name": "finality",
+        "label": "Finality",
+        "type": "select",
+        "help": "Appeal window is the default. Immediate finality is a choice made before judging, never from model output.",
+        "required": true,
+        "default": "appeal-window",
+        "options": [
+            {
+                "label": "Appeal window (48 hours)",
+                "value": "appeal-window"
+            },
+            {
+                "label": "Immediate finality",
+                "value": "immediate"
+            }
+        ]
+    },
+    {
+        "name": "appealWaived",
+        "label": "Appeal waived",
+        "type": "boolean",
+        "help": "Set only when an appeal waiver was recorded before judging. Never set this from model output.",
+        "required": false,
+        "default": false
+    }
+]

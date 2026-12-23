@@ -1,0 +1,119 @@
+[
+    {
+        "name": "verdict",
+        "label": "Verdict",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text"
+    },
+    {
+        "name": "state",
+        "label": "State",
+        "type": "text"
+    },
+    {
+        "name": "reason",
+        "label": "Reason",
+        "type": "text"
+    },
+    {
+        "name": "releasable",
+        "label": "Releasable",
+        "type": "boolean"
+    },
+    {
+        "name": "signed",
+        "label": "Signed",
+        "type": "boolean"
+    },
+    {
+        "name": "taskId",
+        "label": "Task ID",
+        "type": "text"
+    },
+    {
+        "name": "verdictId",
+        "label": "Verdict ID",
+        "type": "text"
+    },
+    {
+        "name": "leaf",
+        "label": "Evidence leaf",
+        "type": "text"
+    },
+    {
+        "name": "signer",
+        "label": "Signer",
+        "type": "text"
+    },
+    {
+        "name": "receiptUrl",
+        "label": "Receipt URL",
+        "type": "text"
+    },
+    {
+        "name": "checklistId",
+        "label": "Checklist ID",
+        "type": "text"
+    },
+    {
+        "name": "checklistHash",
+        "label": "Checklist hash",
+        "type": "text"
+    },
+    {
+        "name": "idempotencyKey",
+        "label": "Idempotency key",
+        "type": "text"
+    },
+    {
+        "name": "agreementId",
+        "label": "Agreement ID",
+        "type": "text"
+    },
+    {
+        "name": "finality",
+        "label": "Finality",
+        "type": "text"
+    },
+    {
+        "name": "appealDeadline",
+        "label": "Appeal deadline",
+        "type": "text"
+    },
+    {
+        "name": "judgedAt",
+        "label": "Judged at",
+        "type": "text"
+    },
+    {
+        "name": "summary",
+        "label": "Summary",
+        "type": "text"
+    },
+    {
+        "name": "failedChecks",
+        "label": "Failed checks",
+        "type": "array",
+        "spec": [
+            {
+                "name": "id",
+                "label": "Check ID",
+                "type": "text"
+            },
+            {
+                "name": "result",
+                "label": "Result",
+                "type": "text"
+            },
+            {
+                "name": "detail",
+                "label": "Detail",
+                "type": "text"
+            }
+        ]
+    }
+]

@@ -1,0 +1,9 @@
+[
+    {
+        "name": "agentId",
+        "label": "Agent ID",
+        "type": "text",
+        "help": "Agent or alias to look up. The record shows denominators, not a score.",
+        "required": true
+    }
+]

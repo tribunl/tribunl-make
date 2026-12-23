@@ -1,0 +1,17 @@
+{
+    "baseUrl": "https://a2a.thetribunl.com",
+    "headers": {
+        "content-type": "application/json",
+        "x-api-key": "{{connection.apiKey}}"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.error.message, ifempty(body.message, \"Tribunl request failed. Holding.\"))}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.x-api-key"
+        ]
+    }
+}

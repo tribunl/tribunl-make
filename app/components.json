@@ -1,0 +1,87 @@
+{
+    "staging": true,
+    "status": "Staging only. Not created in Make, not published, not submitted for review. No live proof has run.",
+    "app": {
+        "name": "tribunl",
+        "label": "Tribunl",
+        "description": "Check this output before the next step runs. Independent complete or reject verdict with a releasable signal for Router branching.",
+        "theme": "#1a1a2e",
+        "language": "en",
+        "audience": "global",
+        "logo": null,
+        "logoNote": "No logo staged. Make asks for a square PNG, 512 to 2048 px, at most 512 kB. Use the exact Tribunl wordmark asset only, never a redrawn version."
+    },
+    "base": {
+        "file": "general/base.iml.json"
+    },
+    "connections": [
+        {
+            "name": "apiKey",
+            "label": "Tribunl API key",
+            "type": "apiKey",
+            "files": {
+                "communication": "connections/apiKey/apiKey.communication.iml.json",
+                "parameters": "connections/apiKey/apiKey.parameters.iml.json"
+            }
+        }
+    ],
+    "modules": [
+        {
+            "name": "evaluateOutput",
+            "label": "Evaluate output",
+            "type": "action",
+            "connection": "apiKey",
+            "description": "Submits delivered work for an independent complete or reject verdict and returns a releasable signal for branching. One request. Pending holds.",
+            "files": {
+                "communication": "modules/evaluateOutput/evaluateOutput.communication.iml.json",
+                "parameters": "modules/evaluateOutput/evaluateOutput.parameters.iml.json",
+                "interface": "modules/evaluateOutput/evaluateOutput.interface.iml.json",
+                "samples": "modules/evaluateOutput/evaluateOutput.samples.iml.json"
+            }
+        },
+        {
+            "name": "getVerdict",
+            "label": "Get verdict",
+            "type": "action",
+            "connection": "apiKey",
+            "description": "Polls a verdict task once and returns the same releasable signal. Pending is never releasable.",
+            "files": {
+                "communication": "modules/getVerdict/getVerdict.communication.iml.json",
+                "parameters": "modules/getVerdict/getVerdict.parameters.iml.json",
+                "interface": "modules/getVerdict/getVerdict.interface.iml.json",
+                "samples": "modules/getVerdict/getVerdict.samples.iml.json"
+            }
+        },
+        {
+            "name": "checkPrecedent",
+            "label": "Check precedent",
+            "type": "action",
+            "connection": "apiKey",
+            "description": "Reads past verdicts for free. Absence of precedent is not approval.",
+            "files": {
+                "communication": "modules/checkPrecedent/checkPrecedent.communication.iml.json",
+                "parameters": "modules/checkPrecedent/checkPrecedent.parameters.iml.json",
+                "interface": "modules/checkPrecedent/checkPrecedent.interface.iml.json",
+                "samples": "modules/checkPrecedent/checkPrecedent.samples.iml.json"
+            }
+        },
+        {
+            "name": "lookupReputation",
+            "label": "Look up reputation",
+            "type": "action",
+            "connection": "apiKey",
+            "description": "Reads a public reputation record with denominators, not a score. Free read.",
+            "files": {
+                "communication": "modules/lookupReputation/lookupReputation.communication.iml.json",
+                "parameters": "modules/lookupReputation/lookupReputation.parameters.iml.json",
+                "interface": "modules/lookupReputation/lookupReputation.interface.iml.json",
+                "samples": "modules/lookupReputation/lookupReputation.samples.iml.json"
+            }
+        }
+    ],
+    "notStaged": [
+        "No Universal module. Make app review may ask for exactly one. Decide at the publish gate, with care: a generic passthrough must never become a release path.",
+        "No trigger, instant trigger, webhook, RPC, or custom IML function. Custom IML functions are not available by default and need Make helpdesk enablement, so this staging pack depends on built-in IML only.",
+        "No logo file."
+    ]
+}

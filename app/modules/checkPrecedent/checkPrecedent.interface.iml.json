@@ -1,0 +1,22 @@
+[
+    {
+        "name": "operation",
+        "label": "Operation",
+        "type": "text"
+    },
+    {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+    },
+    {
+        "name": "releasable",
+        "label": "Releasable",
+        "type": "boolean"
+    },
+    {
+        "name": "precedent",
+        "label": "Precedent",
+        "type": "collection"
+    }
+]

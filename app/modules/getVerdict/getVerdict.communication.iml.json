@@ -1,0 +1,31 @@
+{
+    "url": "/tasks/{{parameters.taskId}}",
+    "method": "GET",
+    "response": {
+        "output": {
+            "verdict": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.verdict\")}}",
+            "status": "{{body.status.state}}",
+            "state": "{{if(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.verdict\") = \"complete\" & get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.leaf\") != emptystring & ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.tvfSigner\"), get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.evidenceBundle.tvfSigner\")) != emptystring & (parameters.finality = \"immediate\" | parameters.appealWaived = true | parseDate(ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.appealDeadline\"), \"2999-01-01\")) < now), \"final\", if(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.verdict\") = \"reject\", \"held\", if(body.status.state = \"completed\", \"held\", \"pending\")))}}",
+            "reason": "{{if(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.verdict\") = \"complete\" & get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.leaf\") != emptystring & ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.tvfSigner\"), get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.evidenceBundle.tvfSigner\")) != emptystring & (parameters.finality = \"immediate\" | parameters.appealWaived = true | parseDate(ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.appealDeadline\"), \"2999-01-01\")) < now), \"final\", if(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.verdict\") = \"reject\", \"reject\", if(body.status.state = \"completed\", \"held\", \"pending\")))}}",
+            "releasable": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.verdict\") = \"complete\" & get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.leaf\") != emptystring & ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.tvfSigner\"), get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.evidenceBundle.tvfSigner\")) != emptystring & (parameters.finality = \"immediate\" | parameters.appealWaived = true | parseDate(ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.appealDeadline\"), \"2999-01-01\")) < now)}}",
+            "signed": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.leaf\") != emptystring & ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.tvfSigner\"), get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.evidenceBundle.tvfSigner\")) != emptystring}}",
+            "taskId": "{{body.id}}",
+            "verdictId": "{{body.id}}",
+            "leaf": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.leaf\")}}",
+            "signer": "{{ifempty(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.tvfSigner\"), get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.evidenceBundle.tvfSigner\"))}}",
+            "receiptUrl": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.receiptUrl\")}}",
+            "checklistId": "{{parameters.checklistId}}",
+            "checklistHash": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.checklistHash\")}}",
+            "idempotencyKey": "{{parameters.idempotencyKey}}",
+            "agreementId": "{{parameters.agreementId}}",
+            "finality": "{{parameters.finality}}",
+            "appealDeadline": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.appealDeadline\")}}",
+            "judgedAt": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.evidenceBundle.judgedAt\")}}",
+            "summary": "{{get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.summary\")}}",
+            "failedChecks": "{{map(filter(get(first(first(map(filter(body.artifacts, \"name\", \"tribunl-verdict-data\"), \"parts\"))), \"data.evidenceBundle.checks\"), \"result\", \"fail\"))}}"
+        },
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.error.message, \"Tribunl poll failed. Holding.\")}}"
+        }
+    }
+}

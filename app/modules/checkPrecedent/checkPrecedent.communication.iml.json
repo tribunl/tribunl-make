@@ -1,0 +1,22 @@
+{
+    "url": "/precedent",
+    "method": "GET",
+    "qs": {
+        "q": "{{parameters.q}}",
+        "rubric": "{{parameters.rubric}}",
+        "check": "{{parameters.check}}",
+        "outcome": "{{parameters.outcome}}",
+        "limit": "{{parameters.limit}}"
+    },
+    "response": {
+        "output": {
+            "operation": "precedent",
+            "note": "Past judging does not decide future verdicts. Absence of precedent is not approval.",
+            "releasable": false,
+            "precedent": "{{body}}"
+        },
+        "error": {
+            "message": "[{{statusCode}}] Tribunl precedent read failed."
+        }
+    }
+}

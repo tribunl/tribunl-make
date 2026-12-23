@@ -1,0 +1,28 @@
+{
+  "author": "Tribunl",
+  "description": "Tribunl Make custom app: check this output before the next step runs, with an independent complete or reject verdict and a releasable signal for Router branching.",
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://thetribunl.com/pay-on-complete/",
+  "keywords": [
+    "make",
+    "tribunl",
+    "ai-agents",
+    "evaluation",
+    "pay-on-complete",
+    "verification"
+  ],
+  "license": "MIT",
+  "main": "src/tribunl.js",
+  "name": "tribunl-make-staging",
+  "scripts": {
+    "check": "node --check src/tribunl.js && node --check test/tribunl.test.js && node --check test/app-definition.test.js",
+    "test": "node --test"
+  },
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tribunl/tribunl-make.git"
+  }
+}

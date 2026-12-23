@@ -1,0 +1,49 @@
+[
+    {
+        "name": "q",
+        "label": "Search text",
+        "type": "text",
+        "help": "Optional text to search past verdicts.",
+        "required": false
+    },
+    {
+        "name": "rubric",
+        "label": "Checklist or rubric",
+        "type": "text",
+        "help": "Optional checklist ID, for example core-research.",
+        "required": false
+    },
+    {
+        "name": "check",
+        "label": "Check ID",
+        "type": "text",
+        "help": "Optional check ID, for example claims-cited.",
+        "required": false
+    },
+    {
+        "name": "outcome",
+        "label": "Outcome",
+        "type": "select",
+        "help": "Past verdicts to read. Absence of precedent is not approval.",
+        "required": false,
+        "default": "reject",
+        "options": [
+            {
+                "label": "Reject",
+                "value": "reject"
+            },
+            {
+                "label": "Complete",
+                "value": "complete"
+            }
+        ]
+    },
+    {
+        "name": "limit",
+        "label": "Limit",
+        "type": "uinteger",
+        "help": "Maximum precedent records to return.",
+        "required": false,
+        "default": 5
+    }
+]

@@ -1,0 +1,6 @@
+{
+    "operation": "reputation",
+    "note": "Public record with denominators, not a score.",
+    "releasable": false,
+    "reputation": {}
+}

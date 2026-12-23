@@ -1,0 +1,22 @@
+{
+    "verdict": "complete",
+    "status": "completed",
+    "state": "held",
+    "reason": "appeal-window",
+    "releasable": false,
+    "signed": true,
+    "taskId": "task-example",
+    "verdictId": "task-example",
+    "leaf": "0xexample",
+    "signer": "0xexample",
+    "receiptUrl": "https://thetribunl.com/verdicts",
+    "checklistId": "core-research",
+    "checklistHash": "0xexample",
+    "idempotencyKey": "tribunl-make-example",
+    "agreementId": "agreement-example",
+    "finality": "appeal-window",
+    "appealDeadline": "2026-12-24T00:00:00Z",
+    "judgedAt": "2026-12-22T00:00:00Z",
+    "summary": "Example bundle shape only. Not a live verdict.",
+    "failedChecks": []
+}
